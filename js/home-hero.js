@@ -50,16 +50,16 @@ function setupKineticHero() {
   }
 
   function makeSplits() {
-    splits.welcome = makeSplit('[data-kinetic-split="welcome"]', "chars");
-    splits.brand = makeSplit('[data-kinetic-split="brand"]', "chars");
-    splits.your = makeSplit(".kinetic-promise-your", "chars");
-    splits.future = makeSplit(".kinetic-future", "chars");
-    splits.starts = makeSplit(".kinetic-starts", "chars");
-    splits.here = makeSplit(".kinetic-here", "chars");
-    splits.closer = makeSplit(".kinetic-closer", "chars");
-    splits.than = makeSplit(".kinetic-than", "chars");
-    splits.book = makeSplit(".kinetic-book-copy", "chars");
-    splits.open = makeSplit(".kinetic-open", "chars");
+    splits.welcome = makeSplit('[data-kinetic-split="welcome"]', "words,chars");
+    splits.brand = makeSplit('[data-kinetic-split="brand"]', "words,chars");
+    splits.your = makeSplit(".kinetic-promise-your", "words,chars");
+    splits.future = makeSplit(".kinetic-future", "words,chars");
+    splits.starts = makeSplit(".kinetic-starts", "words,chars");
+    splits.here = makeSplit(".kinetic-here", "words,chars");
+    splits.closer = makeSplit(".kinetic-closer", "words,chars");
+    splits.than = makeSplit(".kinetic-than", "words,chars");
+    splits.book = makeSplit(".kinetic-book-copy", "words,chars");
+    splits.open = makeSplit(".kinetic-open", "words,chars");
   }
 
   function chars(key) {
@@ -102,15 +102,35 @@ function setupKineticHero() {
     }
   }
 
+  // True text width, even when centred text overflows its box on both sides.
+  function naturalWidth(node) {
+    if (getComputedStyle(node).whiteSpace === "normal") return node.scrollWidth;
+    const previous = node.style.cssText;
+    node.style.position = "absolute";
+    node.style.inset = "auto";
+    node.style.width = "max-content";
+    const width = node.offsetWidth;
+    node.style.cssText = previous;
+    return width;
+  }
+
+  function centerText() {
+    gsap.set(hero.querySelectorAll(".kinetic-brand-name,.kinetic-starts,.kinetic-closer"), { xPercent: -50, yPercent: -50, x: 0, y: 0, z: 0 });
+    gsap.set(hero.querySelectorAll(".kinetic-promise-your,.kinetic-than,.kinetic-brand-cap"), { xPercent: -50, x: 0 });
+  }
+
   function fitText() {
     const fitTargets = hero.querySelectorAll(".kinetic-brand-name,.kinetic-welcome,.kinetic-promise-your,.kinetic-future,.kinetic-starts,.kinetic-here,.kinetic-closer,.kinetic-than,.kinetic-dream-words,.kinetic-open-block,.kinetic-admission-lockup,.kinetic-cta-steps,.kinetic-book-copy,.kinetic-cube-face");
+    // The front cube face sits half its width toward the viewer, so perspective enlarges it.
+    const cubeWidth = hero.querySelector("[data-kinetic-cube]")?.clientWidth || 0;
+    const cubeScale = Math.max(0.2, 1 - cubeWidth / 2 / 1200);
     fitTargets.forEach(function (node) {
       node.style.fontSize = "";
       const computed = parseFloat(getComputedStyle(node).fontSize) || 40;
       const isCubeFace = node.classList.contains("kinetic-cube-face");
       const fillsStage = node.matches(".kinetic-brand-name,.kinetic-future,.kinetic-starts,.kinetic-here,.kinetic-closer,.kinetic-than") || isCubeFace;
-      const targetWidth = Math.max(40, stage.clientWidth * (isCubeFace ? 0.7 : 0.88));
-      const natural = node.scrollWidth;
+      const targetWidth = Math.max(40, isCubeFace ? node.clientWidth * 0.8 * cubeScale : stage.clientWidth * 0.88);
+      const natural = naturalWidth(node);
       if (natural > 0 && fillsStage) node.style.fontSize = (computed * targetWidth / natural) + "px";
       else if (natural > stage.clientWidth * 0.9) node.style.fontSize = (computed * stage.clientWidth * 0.9 / natural) + "px";
     });
@@ -253,6 +273,7 @@ function setupKineticHero() {
     tl.fromTo(thanLine, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.44, ease: EASE.snap }, 13.1);
     tl.fromTo(than, { autoAlpha: 0, y: function (i) { return -120 - i * 10; }, x: function (i) { return i * 5; } },
       { autoAlpha: 1, y: 0, x: 0, duration: 0.44, stagger: 0.035, ease: EASE.snap }, 13.1);
+    tl.set(thanLine, { autoAlpha: 0 }, 13.7);
     tl.set(lockup, { autoAlpha: 1 }, 13.7);
     tl.fromTo(lockup, { scale: 0.94 }, { scale: 1, duration: 0.22, ease: EASE.snap }, 13.7);
     tl.fromTo(openBlock, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(-1px)", duration: 0.2, ease: EASE.impact }, 14.6);
@@ -276,7 +297,6 @@ function setupKineticHero() {
     const bookChars = chars("book");
     const cap = hero.querySelector(".kinetic-button-cap");
     const tassel = cap?.querySelector(".cap-tassel");
-    const labels = Array.from(hero.querySelectorAll(".kinetic-button-label"));
     const arrow = hero.querySelector(".kinetic-arrow");
 
     tl.fromTo(stepWords, { autoAlpha: 0, y: function (i) { return 110 - i * 25; } },
@@ -293,8 +313,6 @@ function setupKineticHero() {
       { autoAlpha: 1, xPercent: -50, y: 0, scaleX: 1, rotation: 0, duration: DUR.buttonLand, ease: EASE.snap, onComplete: function () { button.tabIndex = 0; button.removeAttribute("aria-hidden"); } }, 18.6);
     tl.fromTo(cap, { rotation: -65, scale: 0.18, y: -100 }, { rotation: 0, scale: 0.5, y: 0, duration: 0.4, ease: EASE.snap }, 18.6);
     if (tassel) tl.to(tassel, { rotation: 28, duration: 0.16, yoyo: true, repeat: 2, ease: "power2.inOut" }, 18.86);
-    tl.fromTo(labels[1], { yPercent: 120, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: EASE.snap }, 18.9);
-    tl.to(labels[0], { yPercent: -120, autoAlpha: 0, duration: 0.28, ease: EASE.snap }, 18.9);
     tl.fromTo(arrow, { x: -18, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.26, ease: EASE.snap }, 19.26);
     tl.to({}, { duration: 0.48 }, 19.52);
   }
@@ -369,6 +387,7 @@ function setupKineticHero() {
   const media = gsap.matchMedia();
   media.add({
     isMobile: "(max-width: 767px)",
+    isDesktop: "not all and (max-width: 767px)",
     reduce: "(prefers-reduced-motion: reduce)"
   }, function (context) {
     if (context.conditions.reduce) {
@@ -380,6 +399,7 @@ function setupKineticHero() {
 
     makeSplits();
     fitText();
+    centerText();
     finished = false;
     activate("brand");
     master = buildTimeline(context.conditions.isMobile);
