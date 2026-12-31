@@ -1,0 +1,98 @@
+.learnovates-reviews-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(72px, 8vw, 116px) 0 82px;
+  color: #172b42;
+  background: radial-gradient(ellipse at 50% 35%, rgba(214,168,79,.1), transparent 48%), linear-gradient(180deg, #f7f8ff 0%, #fff 78%);
+}
+.learnovates-reviews-glow { position: absolute; z-index: -1; width: 260px; height: 260px; border-radius: 50%; background: rgba(33,16,154,.08); filter: blur(8px); pointer-events: none; animation: learnovates-reviews-float 9s ease-in-out infinite alternate; }
+.learnovates-reviews-glow-one { top: 14%; left: -140px; }
+.learnovates-reviews-glow-two { right: -150px; bottom: 18%; width: 330px; height: 330px; background: rgba(201,21,30,.055); animation-delay: -4s; }
+.learnovates-reviews-heading { position: relative; z-index: 1; width: min(1120px, calc(100% - 56px)); margin: 0 auto 26px; text-align: center; }
+.learnovates-reviews-topline { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 21px; }
+.learnovates-reviews-eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 11px; color: #21109A; font-size: 13px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.learnovates-reviews-eyebrow > span, .learnovates-reviews-cta-kicker > span { display: inline-block; width: 27px; height: 2px; background: #D6A84F; }
+.learnovates-reviews-heading h2 { max-width: none; margin: 0 0 13px; color: #171d2c; font-family: var(--display); font-size: clamp(36px, 5vw, 61px); font-weight: 700; letter-spacing: -.055em; line-height: 1.08; }
+.learnovates-reviews-heading h2 em { color: #C9151E; font-family: var(--serif); font-style: normal; font-weight: 400; }
+.learnovates-reviews-heading > p { max-width: 680px; margin: 0 auto; color: #687587; font-size: 18px; line-height: 1.65; }
+.learnovates-reviews-controls { display: flex; align-items: center; gap: 9px; }
+.learnovates-reviews-control { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(33,16,154,.16); border-radius: 50%; color: #21109A; background: #fff; box-shadow: 0 6px 18px rgba(30,26,89,.06); font-size: 18px; transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
+.learnovates-reviews-control:hover, .learnovates-reviews-control:focus-visible { border-color: #21109A; color: #fff; background: #21109A; box-shadow: 0 9px 22px rgba(33,16,154,.2); transform: translateY(-2px); }
+.learnovates-reviews-control:focus-visible, .learnovates-reviews-read-more:focus-visible, .learnovates-reviews-cta-actions a:focus-visible { outline: 3px solid rgba(201,21,30,.45); outline-offset: 3px; }
+.learnovates-reviews-viewport { position: relative; width: 100%; overflow: hidden; padding: 12px 0 32px; touch-action: pan-y; cursor: grab; }
+.learnovates-reviews-viewport[data-reviews-paused="true"] { cursor: grab; }
+.learnovates-reviews-viewport:active { cursor: grabbing; }
+.learnovates-reviews-viewport::before, .learnovates-reviews-viewport::after { position: absolute; z-index: 3; top: 0; bottom: 0; width: clamp(18px, 3vw, 54px); content: ""; pointer-events: none; }
+.learnovates-reviews-viewport::before { left: 0; background: linear-gradient(90deg, #f8f9ff 4%, rgba(248,249,255,.8) 42%, transparent); }
+.learnovates-reviews-viewport::after { right: 0; background: linear-gradient(270deg, #fff 4%, rgba(255,255,255,.8) 42%, transparent); }
+.learnovates-reviews-track { display: flex; width: max-content; align-items: stretch; gap: 22px; padding: 0 24px; will-change: transform; }
+.learnovates-reviews-card { position: relative; display: flex; width: clamp(380px, 21vw, 420px); min-height: 342px; height: auto; flex: 0 0 auto; flex-direction: column; padding: 20px 23px 18px; overflow: hidden; border: 1px solid rgba(30,42,80,.09); border-radius: 21px; background: rgba(255,255,255,.96); box-shadow: 0 13px 38px rgba(24,35,70,.075); transition: border-color .28s ease, box-shadow .28s ease, transform .28s ease; }
+.learnovates-reviews-card:hover { border-color: rgba(33,16,154,.22); box-shadow: 0 21px 48px rgba(24,35,70,.14); transform: translateY(-7px) scale(1.012); }
+.learnovates-reviews-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 11px; }
+.learnovates-reviews-avatar { display: grid; width: 50px; height: 50px; place-items: center; border: 2px solid #fff; border-radius: 50%; color: #fff; background: linear-gradient(140deg, #21109A, #5546cf); box-shadow: 0 4px 13px rgba(33,16,154,.22); font-family: var(--display); font-size: 15px; font-weight: 800; letter-spacing: .02em; }
+.learnovates-reviews-card:nth-child(4n + 2) .learnovates-reviews-avatar { background: linear-gradient(140deg, #C9151E, #e05b57); box-shadow: 0 4px 13px rgba(201,21,30,.18); }
+.learnovates-reviews-card:nth-child(4n + 3) .learnovates-reviews-avatar { color: #21109A; background: linear-gradient(140deg, #f3e4bf, #D6A84F); }
+.learnovates-reviews-quote-icon { color: rgba(33,16,154,.13); font-size: 30px; line-height: 1; }
+.learnovates-reviews-student { min-width: 0; flex: 1 1 auto; }
+.learnovates-reviews-student h3 { margin: 0 0 4px; color: #1a2131; font-family: var(--display); font-size: 18px; font-weight: 800; letter-spacing: -.025em; }
+.learnovates-reviews-meta { display: flex; align-items: center; gap: 7px; color: #707a8b; font-size: 12px; font-weight: 600; white-space: normal; flex-wrap: wrap; }
+.learnovates-reviews-rating { display: flex; gap: 4px; margin: 12px 0 10px; color: #D6A84F; font-size: 15px; }
+.learnovates-reviews-rating i { animation: learnovates-reviews-star-in .42s both; animation-delay: calc(var(--learnovates-reviews-star-index) * 55ms); }
+.learnovates-reviews-copy-wrap { min-height: 0; flex: 1 1 auto; margin-bottom: 10px; }
+.learnovates-reviews-copy { max-height: 4.65em; margin: 0; overflow: hidden; color: #4d5869; font-size: 15px; line-height: 1.55; transition: max-height .32s ease; }
+.learnovates-reviews-expanded .learnovates-reviews-copy-wrap { flex: 0 0 auto; }
+.learnovates-reviews-expanded .learnovates-reviews-copy { overflow: visible; }
+.learnovates-reviews-read-more { align-self: flex-start; min-height: 27px; margin-top: auto; padding: 7px 0 0; border: 0; color: #21109A; background: transparent; font-size: 13px; font-weight: 800; }
+.learnovates-reviews-read-more:hover { color: #C9151E; }
+.learnovates-reviews-read-more[hidden] { display: none; }
+.learnovates-reviews-cta { position: relative; z-index: 1; width: min(900px, calc(100% - 48px)); margin: 27px auto 0; padding: 35px 36px; border: 1px solid rgba(33,16,154,.1); border-radius: 20px; background: linear-gradient(120deg, rgba(33,16,154,.055), rgba(214,168,79,.1)); text-align: center; }
+.learnovates-reviews-cta-kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 10px; color: #21109A; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.learnovates-reviews-cta h3 { margin: 0 0 9px; color: #172b42; font-family: var(--display); font-size: clamp(27px, 3vw, 38px); letter-spacing: -.04em; }
+.learnovates-reviews-cta > p { margin: 0; color: #647587; font-size: 16px; line-height: 1.6; }
+.learnovates-reviews-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.learnovates-reviews-cta-actions a { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 1px solid transparent; border-radius: 5px; font-size: 14px; font-weight: 800; letter-spacing: .025em; text-decoration: none; transition: background .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease; }
+.learnovates-reviews-cta-primary { color: #fff; background: linear-gradient(115deg, #21109A, #C9151E); box-shadow: 0 8px 19px rgba(33,16,154,.18); }
+.learnovates-reviews-cta-primary:hover { color: #fff; box-shadow: 0 11px 25px rgba(33,16,154,.25); transform: translateY(-2px); }
+.learnovates-reviews-cta-secondary { border-color: rgba(33,16,154,.22) !important; color: #21109A; background: #fff; }
+.learnovates-reviews-cta-secondary:hover { border-color: #21109A !important; color: #fff; background: #21109A; transform: translateY(-2px); }
+
+@keyframes learnovates-reviews-float { from { transform: translate3d(0, -8px, 0) scale(.96); } to { transform: translate3d(20px, 14px, 0) scale(1.06); } }
+@keyframes learnovates-reviews-star-in { from { opacity: .35; transform: scale(.68); } to { opacity: 1; transform: scale(1); } }
+
+@media (min-width: 1500px) {
+  .learnovates-reviews-card { width: clamp(380px, 21vw, 420px); }
+  .learnovates-reviews-track { gap: 22px; }
+}
+@media (max-width: 1100px) {
+  .learnovates-reviews-heading { width: calc(100% - 48px); }
+  .learnovates-reviews-card { width: clamp(330px, 40vw, 380px); }
+}
+@media (max-width: 767px) {
+  .learnovates-reviews-section { padding: 70px 0 64px; }
+  .learnovates-reviews-heading { width: calc(100% - 40px); margin-bottom: 25px; }
+  .learnovates-reviews-topline { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 25px; }
+  .learnovates-reviews-controls { align-self: flex-end; margin-top: 0; }
+  .learnovates-reviews-control { width: 40px; height: 40px; font-size: 16px; }
+  .learnovates-reviews-eyebrow { font-size: 11px; }
+  .learnovates-reviews-heading h2 { font-size: clamp(33px, 8vw, 44px); }
+  .learnovates-reviews-heading > p { max-width: 520px; font-size: 16px; }
+  .learnovates-reviews-viewport::before, .learnovates-reviews-viewport::after { width: 20px; }
+  .learnovates-reviews-track { gap: 20px; padding: 0 18px; }
+  .learnovates-reviews-card { width: min(86vw, 380px); min-height: 336px; padding: 19px 20px 17px; }
+  .learnovates-reviews-cta { width: calc(100% - 40px); padding: 29px 19px; }
+  .learnovates-reviews-cta > p { font-size: 15px; }
+  .learnovates-reviews-cta-actions { align-items: stretch; flex-direction: column; }
+  .learnovates-reviews-cta-actions a { width: 100%; }
+}
+@media (max-width: 360px) {
+  .learnovates-reviews-heading { width: calc(100% - 32px); }
+  .learnovates-reviews-heading h2 { font-size: 32px; }
+  .learnovates-reviews-card { width: 80vw; padding: 18px 17px; }
+  .learnovates-reviews-cta { width: calc(100% - 32px); }
+  .learnovates-reviews-cta-actions a { padding-inline: 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learnovates-reviews-glow, .learnovates-reviews-rating i, .learnovates-reviews-card, .learnovates-reviews-control, .learnovates-reviews-copy, .learnovates-reviews-cta-actions a { animation: none; transition: none; }
+}

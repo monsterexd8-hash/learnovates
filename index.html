@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/home-hero.css">
+  <link rel="stylesheet" href="css/home-reviews.css">
   <link rel="canonical" href="https://learnovates.com/">
 
   <script type="application/ld+json">
@@ -41,6 +42,7 @@
   <script src="js/data/courses.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/home-hero.js" defer></script>
+  <script src="js/home-reviews.js" defer></script>
 </head>
 
 <body>
@@ -574,92 +576,6 @@
       </div>
     </section>
 
-    <!-- STUDENT STORIES -->
-    <section class="section section-stories" id="stories">
-
-      <div class="container">
-
-        <div class="section-heading section-heading-row" data-reveal>
-
-          <div>
-            <span class="eyebrow">
-              <span class="eyebrow-line"></span>
-              Student voices
-            </span>
-
-            <h2>
-              Every journey has
-              <em>a story.</em>
-            </h2>
-          </div>
-
-          <span class="sample-label">
-            <i class="bi bi-info-circle"></i>
-            Sample layout — replace with verified student feedback
-          </span>
-
-        </div>
-
-        <div class="story-card" data-reveal>
-
-          <div class="story-portrait">
-
-            <img
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
-              alt="Portrait used for testimonial layout preview"
-              loading="lazy">
-
-            <span class="portrait-note">
-              STUDENT STORY<br>
-              LAYOUT PREVIEW
-            </span>
-
-          </div>
-
-          <div class="story-copy">
-
-            <span class="quote-mark">“</span>
-
-            <p class="story-quote">
-              The team helped me think through my options and understand
-              what to ask before taking my next step.
-            </p>
-
-            <div class="story-meta">
-
-              <span class="story-avatar">S</span>
-
-              <span>
-                <strong>Sample student story</strong>
-                <small>
-                  Illustrative content · course and institution to be verified
-                </small>
-              </span>
-
-            </div>
-
-            <div class="story-controls">
-
-              <button type="button" aria-label="Previous story" disabled>
-                <i class="bi bi-arrow-left"></i>
-              </button>
-
-              <button type="button" aria-label="Next story" disabled>
-                <i class="bi bi-arrow-right"></i>
-              </button>
-
-              <span>01 <i></i> 01</span>
-
-            </div>
-
-          </div>
-
-          <span class="story-quote-mark">“</span>
-
-        </div>
-      </div>
-    </section>
-
     <!-- BLOG -->
     <section class="section section-blog" id="insights">
 
@@ -960,6 +876,35 @@
 
           </details>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT REVIEWS -->
+    <section class="learnovates-reviews-section" aria-labelledby="learnovates-reviews-heading">
+      <span class="learnovates-reviews-glow learnovates-reviews-glow-one" aria-hidden="true"></span>
+      <span class="learnovates-reviews-glow learnovates-reviews-glow-two" aria-hidden="true"></span>
+      <div class="learnovates-reviews-heading">
+        <div class="learnovates-reviews-topline">
+          <div class="learnovates-reviews-controls" role="group" aria-label="Testimonial carousel controls">
+            <button class="learnovates-reviews-control" type="button" data-reviews-previous aria-label="Previous testimonials"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <button class="learnovates-reviews-control" type="button" data-reviews-next aria-label="Next testimonials"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <span class="learnovates-reviews-eyebrow"><span></span> Student success stories</span>
+        <h2 id="learnovates-reviews-heading">What <em>Our Students</em> Say About Us</h2>
+        <p>Real experiences, inspiring journeys and trusted guidance towards a brighter future.</p>
+      </div>
+      <div class="learnovates-reviews-viewport" data-reviews-viewport role="region" aria-label="Student testimonials" aria-roledescription="carousel">
+        <div class="learnovates-reviews-track" data-reviews-track aria-live="off"></div>
+      </div>
+      <div class="learnovates-reviews-cta">
+        <span class="learnovates-reviews-cta-kicker"><span aria-hidden="true"></span> Your next chapter begins here</span>
+        <h3>Your Success Story Starts Here</h3>
+        <p>Take the first step towards your dream college with personalized admission guidance.</p>
+        <div class="learnovates-reviews-cta-actions">
+          <a class="learnovates-reviews-cta-primary" href="contact.html#enquiry">Book Your Free Counselling <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="learnovates-reviews-cta-secondary" href="courses.html">Explore Courses <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>

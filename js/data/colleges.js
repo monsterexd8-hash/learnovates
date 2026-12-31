@@ -34,6 +34,59 @@ window.LEARNOVATES_COLLEGES = [
   }
 ];
 
+// Add one fictional, fully linked college profile for each course without a dedicated sample record.
+const demoCourseDefaults = {
+  medical: { city: "Hyderabad", state: "Telangana", tuition: 160000, hostel: 85000, logo: "bi-hospital", image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=80", facilities: ["Teaching labs", "Library", "Student support"] },
+  engineering: { city: "Pune", state: "Maharashtra", tuition: 135000, hostel: 80000, logo: "bi-cpu", image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80", facilities: ["Engineering labs", "Library", "Student support"] },
+  management: { city: "Ahmedabad", state: "Gujarat", tuition: 125000, hostel: 78000, logo: "bi-briefcase", image: "https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=1200&q=80", facilities: ["Case study rooms", "Library", "Student support"] },
+  "computer applications": { city: "Chennai", state: "Tamil Nadu", tuition: 85000, hostel: 72000, logo: "bi-laptop", image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80", facilities: ["Computer labs", "Library", "Student support"] },
+  law: { city: "Lucknow", state: "Uttar Pradesh", tuition: 70000, hostel: 68000, logo: "bi-bank", image: "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1200&q=80", facilities: ["Moot court room", "Law library", "Student support"] },
+  science: { city: "Kochi", state: "Kerala", tuition: 50000, hostel: 52000, logo: "bi-flask", image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80", facilities: ["Science labs", "Library", "Student support"] },
+  commerce: { city: "Jaipur", state: "Rajasthan", tuition: 50000, hostel: 62000, logo: "bi-calculator", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80", facilities: ["Computer labs", "Library", "Student support"] },
+  arts: { city: "Chandigarh", state: "Chandigarh", tuition: 45000, hostel: 48000, logo: "bi-book", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80", facilities: ["Library", "Student clubs", "Student support"] },
+  other: { city: "New Delhi", state: "Delhi", tuition: 75000, hostel: 65000, logo: "bi-mortarboard", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80", facilities: ["Learning spaces", "Library", "Student support"] }
+};
+const demoCourseDurations = {
+  "MBBS": "5.5 years", "BDS": "5 years", "BAMS": "5.5 years", "BHMS": "5.5 years", "BUMS": "5.5 years", "BVSc": "5.5 years",
+  "B.Sc Nursing": "4 years", "B.Pharm": "4 years", "D.Pharm": "2 years", "B.Tech": "4 years", "BE": "4 years",
+  "Diploma": "3 years", "M.Tech": "2 years", "MBA": "2 years", "BBA": "3 years", "PGDM": "2 years",
+  "BCA": "3 years", "MCA": "2 years", "LLB": "3 years", "B.Sc": "3 years", "B.Com": "3 years", "BA": "3 years"
+};
+const existingDemoCourseSlugs = new Set(window.LEARNOVATES_COLLEGES.flatMap(college => Object.keys(college.courses || {})));
+(window.LEARNOVATES_COURSES || []).forEach(course => {
+  const slug = window.learnovatesCourseSlug(course.title);
+  if (!slug || existingDemoCourseSlugs.has(slug)) return;
+  const category = String(course.category || "").toLowerCase();
+  const defaults = demoCourseDefaults[category] || demoCourseDefaults.other;
+  const years = demoCourseDurations[course.title] || "3 years";
+  window.LEARNOVATES_COLLEGES.push({
+    id: `demo-course-${slug}`,
+    name: `Demo ${course.title} College`,
+    city: defaults.city,
+    state: defaults.state,
+    type: "Private",
+    image: defaults.image,
+    logo: defaults.logo,
+    description: `A fictional sample college profile for ${course.title}. College and fee details are illustrative and included to demonstrate the course directory.`,
+    verification: "demo",
+    demo: true,
+    courses: { [slug]: {
+      duration: years,
+      tuition: defaults.tuition,
+      admissionFee: 12000,
+      hostel: defaults.hostel,
+      security: 8000,
+      other: 12000,
+      eligibility: `Illustrative ${course.title} entry requirements vary by institution. Confirm current eligibility with the college and relevant official authorities.`,
+      entrance: "Institution or relevant entrance route (illustrative; verify current rules)",
+      facilities: defaults.facilities,
+      admission: "Review current official eligibility, submit the institution application and follow its selection process.",
+      documents: ["Academic records", "Identity document", "Entrance scorecard if required"]
+    } }
+  });
+  existingDemoCourseSlugs.add(slug);
+});
+
 window.learnovatesCourseFee = function (college, courseSlug) {
   return college && college.courses ? college.courses[courseSlug] : null;
 };
