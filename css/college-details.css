@@ -1,0 +1,44 @@
+.detail-hero { position: relative; display: flex; min-height: 460px; align-items: end; overflow: hidden; color: #fff; background: #21109A; }
+.detail-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.detail-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(19,12,73,.94),rgba(19,12,73,.72) 52%,rgba(19,12,73,.3)),linear-gradient(0deg,rgba(12,10,50,.6),transparent 60%); }
+.detail-hero-content { position: relative; z-index: 1; padding-top: 46px; padding-bottom: 54px; }
+.detail-hero h1 { max-width: 850px; margin: 17px 0 8px; font-family: var(--display); font-size: clamp(38px,6vw,69px); letter-spacing: -.06em; line-height: 1.05; }
+.detail-hero-content > p { margin: 0 0 22px; color: rgba(255,255,255,.78); font-size: 13px; }
+.detail-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.button-clear { border-color: rgba(255,255,255,.6); color: #fff; background: transparent; }
+.button-clear:hover { color: #21109A; background: #fff; }
+.detail-layout { display: grid; grid-template-columns: minmax(0,1fr) 290px; align-items: start; gap: 28px; }
+.detail-main { display: grid; gap: 19px; }
+.detail-intro,.detail-card,.detail-enquiry { padding: 25px; border: 1px solid #e6e6ed; background: #fff; }
+.detail-intro h2 { margin-bottom: 10px; }
+.detail-intro > p,.detail-card > p { margin: 0; color: #62636e; font-size: 12px; line-height: 1.8; }
+.detail-card h2 { margin: 8px 0 19px; font-size: 30px; }
+.detail-card h3 { margin: 25px 0 12px; color: #252630; font-family: var(--display); font-size: 17px; letter-spacing: -.025em; }
+.detail-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.detail-facts > div { display: grid; gap: 4px; padding: 12px; background: #f7f7fa; }
+.detail-facts small { color: #777984; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.detail-facts strong { color: #292a34; font-size: 10px; line-height: 1.6; }
+.fee-table-wrap { overflow: auto; }
+.fee-table { width: 100%; border-collapse: collapse; text-align: left; }
+.fee-table th,.fee-table td { padding: 11px 9px; border-bottom: 1px solid #e8e8ee; font-size: 10px; }
+.fee-table thead th { color: #fff; background: #21109A; font-size: 9px; }
+.fee-table tbody th,.fee-table tfoot th { color: #343540; font-weight: 700; }
+.fee-table tfoot tr { background: #f7f5ff; }
+.fee-table tfoot td { color: #21109A; font-weight: 800; }
+.fee-table td:last-child { color: #73747d; font-size: 9px; }
+.detail-card .fee-disclaimer { margin-top: 15px; }
+.detail-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.detail-chip-list li { padding: 7px 10px; color: #21109A; background: #f1efff; font-size: 9px; font-weight: 700; }
+.detail-list { margin: 0; padding-left: 18px; color: #5c5e68; font-size: 11px; }
+.detail-card details { border-top: 1px solid #ececf1; }
+.detail-card summary { padding: 13px 0; color: #282934; cursor: pointer; font-size: 11px; font-weight: 700; }
+.detail-card details p { margin: 0 0 14px; color: #666873; font-size: 10px; }
+.detail-enquiry { position: sticky; top: 100px; display: grid; gap: 10px; box-shadow: 0 14px 38px rgba(31,29,75,.07); }
+.detail-enquiry h2 { margin: 1px 0; font-family: var(--display); font-size: 25px; letter-spacing: -.05em; line-height: 1.2; }
+.detail-enquiry h2 em { color: #C9151E; font-style: normal; }
+.detail-enquiry p { margin: 0 0 5px; color: #686a75; font-size: 11px; }
+.detail-enquiry .button { width: 100%; min-height: 46px; font-size: 10px; }
+.detail-enquiry .text-link { margin-top: 8px; color: #21109A; font-size: 10px; font-weight: 700; }
+@media (max-width: 850px) { .detail-layout { grid-template-columns: 1fr; } .detail-enquiry { position: static; grid-template-columns: repeat(2,minmax(0,1fr)); } .detail-enquiry .eyebrow,.detail-enquiry h2,.detail-enquiry p { grid-column: 1/-1; } .detail-enquiry .text-link { align-self: center; } }
+@media (max-width: 600px) { .detail-hero { min-height: 420px; } .detail-hero-content { padding-bottom: 37px; } .detail-layout { gap: 14px; } .detail-intro,.detail-card,.detail-enquiry { padding: 18px; } .detail-facts { grid-template-columns: 1fr; } .detail-enquiry { grid-template-columns: 1fr; } .detail-enquiry .eyebrow,.detail-enquiry h2,.detail-enquiry p,.detail-enquiry .text-link { grid-column: 1; } .fee-table th,.fee-table td { padding: 9px 6px; font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

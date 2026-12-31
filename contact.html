@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Learnovates | Get Free Counselling</title>
+  <meta name="description" content="Contact Learnovates to discuss courses, colleges, study abroad and admission guidance.">
+  <meta name="theme-color" content="#102b46"><meta property="og:type" content="website"><meta property="og:title" content="Contact Learnovates"><meta property="og:description" content="Start a conversation about your higher education options.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="canonical" href="https://learnovates.com/contact.html">
+  <script src="js/config.js" defer></script><script src="js/main.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to content</a><div data-site-header></div>
+  <main id="main">
+    <section class="page-hero"><div class="container page-hero-inner"><div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Contact</span></div><span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> We’re here to listen</span><h1>Tell us where you’d <em>like to begin.</em></h1><p>Share what you’re considering, and our team can help you understand possible next steps.</p></div></section>
+    <section class="page-content"><div class="container contact-page-layout">
+      <aside class="contact-page-aside"><span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A first conversation</span><h2>Start with what you know — and what you don’t.</h2><p>Ask us about courses, admission guidance or study destinations. Your enquiry will open a WhatsApp draft after confirmed contact details have been configured.</p><div class="contact-detail" data-contact-email-row><span><i class="bi bi-envelope"></i></span><div><small>EMAIL</small><strong data-contact-email>Contact details coming soon</strong></div></div><div class="contact-detail" data-contact-phone-row><span><i class="bi bi-telephone"></i></span><div><small>PHONE / WHATSAPP</small><strong data-contact-phone>Contact details coming soon</strong></div></div><p class="contact-config-note">Contact information is not yet configured. The enquiry form is ready to connect once the confirmed WhatsApp number is added in <code>js/config.js</code>.</p></aside>
+      <form class="enquiry-form" id="enquiry" data-enquiry-form novalidate>
+        <div class="form-heading"><span>YOUR FIRST STEP</span><h3>Tell us what’s on your mind.</h3><p>Fields marked * are required.</p></div>
+        <div class="form-grid">
+          <label>Full name *<input name="name" autocomplete="name" required minlength="2" placeholder="Your name"></label>
+          <label>Mobile number *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="\+?[0-9]{8,15}" placeholder="Your phone number"></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label>Interested course *<select name="course" required><option value="">Select a course</option><option>MBBS</option><option>BDS</option><option>B.Tech</option><option>MBA</option><option>Other / not sure yet</option></select></label>
+          <label>Preferred location<input name="location" placeholder="City, state or country"></label>
+          <label>NEET score <span class="optional">(optional)</span><input name="neetScore" inputmode="numeric" placeholder="If applicable"></label>
+          <label class="form-message">Message<textarea name="message" rows="3" placeholder="Tell us what guidance you’re looking for"></textarea></label>
+        </div>
+        <button class="button button-navy form-submit" type="submit">Send enquiry <i class="bi bi-arrow-up-right"></i></button>
+        <p class="form-feedback" role="status" aria-live="polite"></p>
+        <p class="form-privacy">By sending this enquiry, you agree that Learnovates may use these details to respond. Do not include sensitive personal information.</p>
+      </form>
+    </div></section>
+  </main><div data-site-footer></div><button class="back-to-top" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button><a class="whatsapp-float" data-whatsapp href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat with Learnovates on WhatsApp" hidden><i class="bi bi-whatsapp"></i><span>Chat with us</span></a>
+</body>
+</html>
