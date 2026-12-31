@@ -20,7 +20,9 @@ function setupSite() {
             <span class="brand-word">LEARN<span>OVATES</span><small>YOUR FUTURE. OUR GUIDANCE.</small></span>
           </a>
           <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
-            <ul>${navItems.map(([label, href, key]) => `<li><a href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul>
+            <ul>${navItems.map(([label, href, key]) => key === "courses"
+              ? `<li class="nav-course-item"><a href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a><button class="nav-course-toggle" type="button" aria-label="Show course menu" aria-expanded="false"><i class="bi bi-chevron-down" aria-hidden="true"></i></button><ul class="course-dropdown" aria-label="All courses">${(window.LEARNOVATES_COURSES || []).map(course => `<li><a href="explore-course.html?course=${encodeURIComponent(window.learnovatesCourseSlug(course.title))}">${course.title}</a></li>`).join("")}</ul></li>`
+              : `<li><a href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul>
             <a class="button button-gold nav-cta" href="contact.html#enquiry">Book counselling <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
           </nav>
           <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
@@ -86,7 +88,22 @@ function setupSiteControls() {
     document.body.classList.toggle("menu-open", !isOpen);
   });
   navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+  const courseToggle = navigation?.querySelector(".nav-course-toggle");
+  const courseItem = navigation?.querySelector(".nav-course-item");
+  courseToggle?.addEventListener("click", () => {
+    const expanded = courseToggle.getAttribute("aria-expanded") === "true";
+    courseToggle.setAttribute("aria-expanded", String(!expanded));
+    courseToggle.setAttribute("aria-label", expanded ? "Show course menu" : "Hide course menu");
+    courseItem?.classList.toggle("is-open", !expanded);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+      courseToggle?.setAttribute("aria-expanded", "false");
+      courseToggle?.setAttribute("aria-label", "Show course menu");
+      courseItem?.classList.remove("is-open");
+    }
+  });
 
   const updateScrollControls = () => {
     const passed = window.scrollY > 24;
