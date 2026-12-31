@@ -13,19 +13,19 @@ function setupSite() {
 
   document.querySelectorAll("[data-site-header]").forEach(host => {
     host.innerHTML = `
-      <header class="site-header">
-        <div class="container nav-container">
+      <header class="site-header learnovates-nav-header">
+        <div class="container nav-container learnovates-nav-container">
           <a class="brand" href="index.html" aria-label="Learnovates home">
             <span class="brand-symbol"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i><b></b></span>
             <span class="brand-word">LEARN<span>OVATES</span><small>YOUR FUTURE. OUR GUIDANCE.</small></span>
           </a>
-          <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
-            <ul>${navItems.map(([label, href, key]) => key === "courses"
-              ? `<li class="nav-course-item"><a href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a><button class="nav-course-toggle" type="button" aria-label="Show course menu" aria-expanded="false"><i class="bi bi-chevron-down" aria-hidden="true"></i></button><ul class="course-dropdown" aria-label="All courses">${(window.LEARNOVATES_COURSES || []).map(course => `<li><a href="explore-course.html?course=${encodeURIComponent(window.learnovatesCourseSlug(course.title))}">${course.title}</a></li>`).join("")}</ul></li>`
-              : `<li><a href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul>
-            <a class="button button-gold nav-cta" href="contact.html#enquiry">Book free counselling <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <nav class="primary-navigation learnovates-nav-menu" id="primary-navigation" aria-label="Main navigation">
+            <ul class="learnovates-nav-capsule"><li class="learnovates-nav-pill" aria-hidden="true"></li>${navItems.map(([label, href, key]) => key === "courses"
+              ? `<li class="nav-course-item learnovates-nav-item"><a class="learnovates-nav-link" href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a><button class="nav-course-toggle learnovates-nav-course-toggle" type="button" aria-label="Show course menu" aria-expanded="false"><i class="bi bi-chevron-down" aria-hidden="true"></i></button><ul class="course-dropdown" aria-label="All courses">${(window.LEARNOVATES_COURSES || []).map(course => `<li><a href="explore-course.html?course=${encodeURIComponent(window.learnovatesCourseSlug(course.title))}">${course.title}</a></li>`).join("")}</ul></li>`
+              : `<li class="learnovates-nav-item"><a class="learnovates-nav-link" href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul>
+            <a class="button button-gold nav-cta learnovates-nav-cta" href="contact.html#enquiry"><span class="learnovates-nav-cta-label">Book free counselling</span><span class="learnovates-nav-cta-icon"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></a>
           </nav>
-          <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
+          <button class="menu-toggle learnovates-nav-menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
         </div>
       </header>`;
   });
@@ -96,6 +96,41 @@ function setupSiteControls() {
     courseToggle.setAttribute("aria-label", expanded ? "Show course menu" : "Hide course menu");
     courseItem?.classList.toggle("is-open", !expanded);
   });
+
+  const capsule = navigation?.querySelector(".learnovates-nav-capsule");
+  const pill = capsule?.querySelector(".learnovates-nav-pill");
+  const capsuleItems = capsule ? Array.from(capsule.children).filter(item => item.classList.contains("learnovates-nav-item")) : [];
+  const activeNavItem = capsuleItems.find(item => item.querySelector("[aria-current=page]")) || capsuleItems[0];
+  const itemForFocus = element => element?.closest(".learnovates-nav-item");
+  const moveNavPill = item => {
+    if (!capsule || !pill || !item) return;
+    const capsuleBounds = capsule.getBoundingClientRect();
+    const itemBounds = item.getBoundingClientRect();
+    const isInitialPlacement = !capsule.classList.contains("learnovates-nav-ready");
+    if (isInitialPlacement) pill.style.transition = "none";
+    pill.style.width = `${itemBounds.width}px`;
+    pill.style.transform = `translate3d(${itemBounds.left - capsuleBounds.left - 5}px, 0, 0)`;
+    capsule.classList.add("learnovates-nav-ready");
+    if (isInitialPlacement) {
+      pill.getBoundingClientRect();
+      requestAnimationFrame(() => pill.style.removeProperty("transition"));
+    }
+  };
+  capsuleItems.forEach(item => item.addEventListener("pointerenter", () => moveNavPill(item)));
+  capsule?.addEventListener("focusin", event => moveNavPill(itemForFocus(event.target) || activeNavItem));
+  capsule?.addEventListener("pointerleave", () => {
+    const focusedItem = itemForFocus(document.activeElement);
+    moveNavPill(focusedItem && capsule.contains(focusedItem) ? focusedItem : activeNavItem);
+  });
+  capsule?.addEventListener("focusout", () => requestAnimationFrame(() => {
+    if (!capsule.contains(document.activeElement)) moveNavPill(activeNavItem);
+  }));
+  const positionNavPill = () => moveNavPill(itemForFocus(document.activeElement) || activeNavItem);
+  requestAnimationFrame(positionNavPill);
+  window.addEventListener("resize", positionNavPill, { passive: true });
+  document.fonts?.ready?.then(positionNavPill);
+  document.fonts?.addEventListener?.("loadingdone", positionNavPill);
+
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       closeMenu();
