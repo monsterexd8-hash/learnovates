@@ -454,6 +454,7 @@ function setupKineticHero() {
   });
 
   window.addEventListener("resize", resizeMeasure, { passive: true });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", resizeMeasure);
   hero.addEventListener("click", function (event) {
     if (event.target.closest("[data-kinetic-play]")) {
       if (finished) { replay(); return; }
