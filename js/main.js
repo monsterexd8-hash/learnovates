@@ -8,8 +8,6 @@ function setupSite() {
     ["Home", "index.html", "home"],
     ["About", "about.html", "about"],
     ["Courses", "courses.html", "courses"],
-    ["Study abroad", "study-abroad.html", "study-abroad"],
-    ["Colleges", "colleges.html", "colleges"],
     ["Contact", "contact.html", "contact"]
   ];
 
@@ -49,7 +47,7 @@ function setupSite() {
             <p>Thoughtful guidance for students exploring courses, colleges and their next steps.</p>
             <div class="footer-social">${socialLinks.map(([key, label, icon]) => config.social?.[key] ? `<a href="${config.social[key]}" target="_blank" rel="noopener noreferrer" aria-label="Learnovates on ${label}"><i class="bi ${icon}" aria-hidden="true"></i></a>` : "").join("")}</div>
           </div>
-          <div class="footer-links"><h3>Explore</h3><a href="about.html">About us</a><a href="courses.html">Courses</a><a href="study-abroad.html">Study abroad</a><a href="colleges.html">Colleges</a></div>
+          <div class="footer-links"><h3>Explore</h3><a href="about.html">About us</a><a href="courses.html">Courses</a></div>
           <div class="footer-links"><h3>Get started</h3><a href="contact.html">Contact us</a><a href="contact.html#enquiry">Book counselling</a><a href="index.html#admission-process">Admission process</a></div>
           <div class="footer-contact"><h3>Talk to our team</h3><p>Have a question about your options? Start a conversation with us.</p><a class="footer-contact-link" href="contact.html">Contact Learnovates <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><div class="footer-contact-data">${contactBits.join("") || "Contact details coming soon"}</div></div>
         </div>
