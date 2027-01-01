@@ -5,8 +5,8 @@
 .detail-hero h1 { max-width: 850px; margin: 17px 0 8px; font-family: var(--display); font-size: var(--font-size-h1); font-weight: var(--font-weight-heading-strong); letter-spacing: -.045em; line-height: 1.08; }
 .detail-hero-content > p { margin: 0 0 22px; color: rgba(255,255,255,.78); font-size: 16px; }
 .detail-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.button-clear { border-color: rgba(255,255,255,.6); color: #fff; background: transparent; }
-.button-clear:hover { color: #21109A; background: #fff; }
+.button-clear { border-color: transparent; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 7px 20px rgba(41,20,155,.18); }
+.button-clear:hover { border-color: transparent; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 11px 27px rgba(41,20,155,.26); filter: brightness(1.06); }
 .detail-layout { display: grid; grid-template-columns: minmax(0,1fr) 290px; align-items: start; gap: 28px; }
 .detail-main { display: grid; gap: 19px; }
 .detail-intro,.detail-card,.detail-enquiry { padding: 25px; border: 1px solid #e6e6ed; background: #fff; }

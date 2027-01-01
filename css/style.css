@@ -32,7 +32,7 @@
   --type-highlight-gradient: linear-gradient(135deg, #29149B 0%, #4930CF 100%);
   --brand-purple: #29149B;
   --brand-purple-bright: #4930CF;
-  --brand-purple-gradient: linear-gradient(115deg, #29149B 0%, #4930CF 100%);
+  --brand-purple-gradient: linear-gradient(135deg, #29149B 0%, #4930CF 100%);
   --brand-red: #C81D25;
   --brand-red-bright: #EF4444;
   --background-main: #F7F7FA;
@@ -77,12 +77,10 @@ h1 em, h2 em { color: transparent; background-image: var(--type-highlight-gradie
 .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 18px; padding: 0 23px; border: 1px solid transparent; font-family: var(--font-heading); font-size: 15px; font-style: normal; font-weight: var(--font-weight-button); letter-spacing: .015em; transition: background .2s ease, color .2s ease, border .2s ease, transform .2s ease, box-shadow .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button i { font-size: 18px; }
-.button-gold { color: var(--navy); background: var(--gold); }
-.button-gold:hover { background: #e4ba6d; box-shadow: 0 10px 30px rgba(215,166,75,.22); }
-.button-navy { color: var(--white); background: var(--navy); }
-.button-navy:hover { background: var(--blue); box-shadow: 0 10px 30px rgba(16,43,70,.15); }
-.button-outline-light { color: var(--white); border-color: rgba(255,255,255,.55); background: transparent; }
-.button-outline-light:hover { color: var(--navy); border-color: var(--white); background: var(--white); }
+.button-gold, .button-navy { color: #fff; border-color: transparent; background: var(--brand-purple-gradient); box-shadow: 0 7px 20px rgba(41,20,155,.18); }
+.button-gold:hover, .button-navy:hover { color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 11px 27px rgba(41,20,155,.26); filter: brightness(1.06); }
+.button-outline-light { color: #fff; border-color: transparent; background: var(--brand-purple-gradient); box-shadow: 0 7px 20px rgba(41,20,155,.18); }
+.button-outline-light:hover { color: #fff; border-color: transparent; background: var(--brand-purple-gradient); box-shadow: 0 11px 27px rgba(41,20,155,.26); filter: brightness(1.06); }
 .button-small { min-height: 43px; padding: 0 17px; font-size: 14px; }
 .text-link { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 14px; font-weight: 700; }
 .text-link i { transition: transform .18s ease; }
@@ -184,8 +182,8 @@ h1 em, h2 em { color: transparent; background-image: var(--type-highlight-gradie
 .section-heading-row h2 { margin: 15px 0 0; }
 .section-heading-row > p { max-width: 350px; margin-bottom: 5px; color: var(--muted); font-size: 16px; }
 .course-tabs { display: flex; gap: 7px; margin-bottom: 26px; }
-.course-tabs button { padding: 9px 16px; border: 1px solid #dfe6ed; color: #657587; background: transparent; font-size: 13px; font-weight: 600; transition: all .2s ease; }
-.course-tabs button:hover, .course-tabs button.active { border-color: var(--navy); color: var(--white); background: var(--navy); }
+.course-tabs button { padding: 9px 16px; border: 1px solid transparent; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 5px 14px rgba(41,20,155,.16); font-size: 13px; font-weight: 600; transition: filter .2s ease, transform .2s ease, box-shadow .2s ease; }
+.course-tabs button:hover, .course-tabs button.active { border-color: transparent; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 8px 20px rgba(41,20,155,.23); filter: brightness(1.07); transform: translateY(-1px); }
 .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 .course-card { position: relative; min-height: 225px; padding: 24px; border: 1px solid #e2e8ee; background: var(--white); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
 .course-card:hover { z-index: 1; border-color: transparent; box-shadow: 0 18px 45px rgba(36,87,166,.1); transform: translateY(-5px); }
@@ -349,8 +347,8 @@ h1 em, h2 em { color: transparent; background-image: var(--type-highlight-gradie
 .home-cta-band .cta-decoration { color: rgba(41,20,155,.055); }
 .home-cta-band .cta-actions .button-gold { border-radius: 12px; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 8px 22px rgba(41,20,155,.18); }
 .home-cta-band .cta-actions .button-gold:hover { background: linear-gradient(115deg, #4930CF, #29149B); box-shadow: 0 12px 28px rgba(41,20,155,.23); }
-.home-cta-band .cta-actions .button-outline-light { border-color: var(--border-lavender); border-radius: 12px; color: var(--brand-purple); background: #fff; }
-.home-cta-band .cta-actions .button-outline-light:hover { border-color: var(--brand-purple); color: #fff; background: var(--brand-purple); }
+.home-cta-band .cta-actions .button-outline-light { border-color: transparent; border-radius: 12px; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 8px 22px rgba(41,20,155,.18); }
+.home-cta-band .cta-actions .button-outline-light:hover { border-color: transparent; color: #fff; background: var(--brand-purple-gradient); filter: brightness(1.06); }
 .section-contact { padding: 112px 0 118px; }
 .contact-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 95px; align-items: start; }
 .contact-copy h2 { margin: 18px 0 14px; }

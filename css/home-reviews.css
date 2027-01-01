@@ -18,8 +18,8 @@
 .learnovates-reviews-heading h2 em { color: transparent; background-image: var(--type-highlight-gradient); background-clip: text; -webkit-background-clip: text; font-family: var(--font-heading); font-style: normal; font-weight: 800; }
 .learnovates-reviews-heading > p { max-width: 680px; margin: 0 auto; color: #687587; font-size: 18px; line-height: 1.65; }
 .learnovates-reviews-controls { display: flex; align-items: center; gap: 9px; }
-.learnovates-reviews-control { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(33,16,154,.16); border-radius: 50%; color: #21109A; background: #fff; box-shadow: 0 6px 18px rgba(30,26,89,.06); font-size: 18px; transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
-.learnovates-reviews-control:hover, .learnovates-reviews-control:focus-visible { border-color: #21109A; color: #fff; background: #21109A; box-shadow: 0 9px 22px rgba(33,16,154,.2); transform: translateY(-2px); }
+.learnovates-reviews-control { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid transparent; border-radius: 50%; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 6px 18px rgba(41,20,155,.16); font-size: 18px; transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease, filter .22s ease; }
+.learnovates-reviews-control:hover, .learnovates-reviews-control:focus-visible { border-color: transparent; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 9px 22px rgba(41,20,155,.24); filter: brightness(1.06); transform: translateY(-2px); }
 .learnovates-reviews-control:focus-visible, .learnovates-reviews-read-more:focus-visible, .learnovates-reviews-cta-actions a:focus-visible { outline: 3px solid rgba(201,21,30,.45); outline-offset: 3px; }
 .learnovates-reviews-viewport { position: relative; width: 100%; overflow: hidden; padding: 12px 0 32px; touch-action: pan-y; cursor: grab; }
 .learnovates-reviews-viewport[data-reviews-paused="true"] { cursor: grab; }
@@ -53,10 +53,10 @@
 .learnovates-reviews-cta > p { margin: 0; color: #647587; font-size: 16px; line-height: 1.6; }
 .learnovates-reviews-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
 .learnovates-reviews-cta-actions a { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 1px solid transparent; border-radius: 5px; font-size: 14px; font-weight: 800; letter-spacing: .025em; text-decoration: none; transition: background .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease; }
-.learnovates-reviews-cta-primary { color: #fff; background: linear-gradient(115deg, #21109A, #C9151E); box-shadow: 0 8px 19px rgba(33,16,154,.18); }
+.learnovates-reviews-cta-primary { color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 8px 19px rgba(41,20,155,.18); }
 .learnovates-reviews-cta-primary:hover { color: #fff; box-shadow: 0 11px 25px rgba(33,16,154,.25); transform: translateY(-2px); }
-.learnovates-reviews-cta-secondary { border-color: rgba(33,16,154,.22) !important; color: #21109A; background: #fff; }
-.learnovates-reviews-cta-secondary:hover { border-color: #21109A !important; color: #fff; background: #21109A; transform: translateY(-2px); }
+.learnovates-reviews-cta-secondary { border-color: transparent !important; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 8px 19px rgba(41,20,155,.18); }
+.learnovates-reviews-cta-secondary:hover { border-color: transparent !important; color: #fff; background: var(--brand-purple-gradient); filter: brightness(1.06); transform: translateY(-2px); }
 
 @keyframes learnovates-reviews-float { from { transform: translate3d(0, -8px, 0) scale(.96); } to { transform: translate3d(20px, 14px, 0) scale(1.06); } }
 @keyframes learnovates-reviews-star-in { from { opacity: .35; transform: scale(.68); } to { opacity: 1; transform: scale(1); } }

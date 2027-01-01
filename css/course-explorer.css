@@ -41,8 +41,8 @@
 .portal-empty[hidden] { display: none; }
 .demo-pill { display: inline-flex; align-items: center; width: fit-content; padding: 5px 9px; border: 1px solid rgba(214,168,79,.52); border-radius: 2px; color: #7c5e1e; background: #fff6df; font-size: 12px; font-weight: 800; letter-spacing: .11em; line-height: 1.2; text-transform: uppercase; }
 .portal-hero .demo-pill { margin-left: 8px; vertical-align: middle; }
-.button-outline { color: #21109A; border-color: #d9d7ed; background: #fff; }
-.button-outline:hover { border-color: #21109A; background: #f4f2ff; }
+.button-outline { color: #fff; border-color: transparent; background: var(--brand-purple-gradient); box-shadow: 0 7px 20px rgba(41,20,155,.18); }
+.button-outline:hover { border-color: transparent; color: #fff; background: var(--brand-purple-gradient); box-shadow: 0 11px 27px rgba(41,20,155,.26); filter: brightness(1.06); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 .enquiry-dialog { position: fixed; width: min(730px,calc(100% - 28px)); max-height: min(90vh,900px); padding: 0; border: 0; color: #202124; background: #fff; box-shadow: 0 28px 90px rgba(0,0,0,.32); }
 .enquiry-dialog::backdrop { background: rgba(14,12,44,.68); backdrop-filter: blur(4px); }
