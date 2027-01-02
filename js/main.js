@@ -106,7 +106,7 @@ function setupSiteControls() {
     courseItem?.classList.toggle("is-open", !expanded);
   });
 
-  const mobileNavigation = window.matchMedia("(max-width: 860px)");
+  const mobileNavigation = window.matchMedia("(max-width: 860px), (hover: none) and (pointer: coarse) and (max-width: 1100px)");
   document.addEventListener("pointerdown", event => {
     if (!mobileNavigation.matches || menu?.getAttribute("aria-expanded") !== "true") return;
     if (navigation?.contains(event.target) || menu?.contains(event.target)) return;
