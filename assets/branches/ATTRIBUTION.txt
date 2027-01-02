@@ -1,0 +1,25 @@
+Branch photography credits
+
+The following locally stored WebP images are resized and optimized versions of the cited photographs. The image elements retain descriptive alt text; CSS applies the card crop.
+
+Noida — "Captivating aerial view of Noida's residential skyline at sunrise"
+Photographer: Vinay Pal
+Source: https://www.pexels.com/photo/modern-residential-buildings-at-sunrise-15059576/
+License: Pexels License (free use): https://www.pexels.com/license/
+
+Bengaluru — "Vidhana Soudha, front (01)"
+Photographer: Moheen Reeyad
+Source: https://commons.wikimedia.org/wiki/File:Vidhana_Soudha,_front_(01).jpg
+License: CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+The resized WebP derivative is distributed under the same license.
+
+Kolkata — "Howrah Bridge spanning the Hooghly River in Kolkata, India at daytime"
+Photographer: Srijan Kundu
+Source: https://www.pexels.com/photo/howrah-bridge-spanning-the-hooghly-river-in-kolkata-32507945/
+License: Pexels License (free use): https://www.pexels.com/license/
+
+Patna — "Gol Ghar (8571543977)"
+Photographer: Andrew Moore
+Source: https://commons.wikimedia.org/wiki/File:Gol_Ghar_(8571543977).jpg
+License: CC BY-SA 2.0: https://creativecommons.org/licenses/by-sa/2.0/
+The resized WebP derivative is distributed under the same license.

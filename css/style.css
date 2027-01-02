@@ -228,25 +228,26 @@ h1 em, h2 em { color: transparent; background-image: var(--type-highlight-gradie
 @media (max-width: 860px) { .section-why .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .section-why .feature-card { min-height: 230px; padding: 24px; } }
 @media (max-width: 600px) { .section-why .section-heading-centered { margin-bottom: 32px; } .section-why .section-heading h2 { max-width: 14ch; font-size: clamp(2rem, 8vw, 2.65rem); } .section-why .section-heading-centered > p { font-size: 16px; } .section-why .feature-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } .section-why .feature-card { min-height: 0; padding: 23px; } .section-why .feature-card h3 { min-height: 0; max-width: calc(100% - 48px); font-size: 21px; } }
 
-/* Abroad */
-.section-abroad { padding-bottom: 124px; }
-.abroad-layout { display: grid; grid-template-columns: .76fr 1.24fr; align-items: start; gap: 75px; }
-.abroad-intro { position: sticky; top: 130px; }
-.abroad-intro h2 { margin: 17px 0; font-size: var(--font-size-h2); }
-.abroad-intro .section-lede { margin-bottom: 24px; font-size: 17px; }
+/* Branches */
+.section-branches { padding-bottom: 124px; }
+.branches-layout { display: grid; grid-template-columns: .76fr 1.24fr; align-items: start; gap: 75px; }
+.branches-intro { position: sticky; top: 130px; }
+.branches-intro h2 { margin: 17px 0; font-size: var(--font-size-h2); }
+.branches-intro .section-lede { margin-bottom: 24px; font-size: 17px; }
 .trust-note { display: flex; gap: 9px; margin-top: 20px; color: #738395; font-size: 12px; line-height: 1.6; }
 .trust-note i { color: var(--gold); font-size: 17px; }
-.destination-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
-.destination-card { position: relative; display: block; min-height: 176px; overflow: hidden; color: var(--white); background: #28435c; background-image: linear-gradient(0deg, rgba(10,29,46,.86) 0%, rgba(10,29,46,.06) 75%), var(--destination-image); background-position: center; background-size: cover; }
-.destination-card::after { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.23); content: ""; pointer-events: none; }
-.destination-card:hover { background-size: 106%; }
-.destination-tall { min-height: 366px; grid-row: span 2; }
-.destination-tag { position: absolute; top: 16px; left: 16px; color: rgba(255,255,255,.77); font-size: 12px; font-weight: 600; letter-spacing: .15em; }
-.destination-content { position: absolute; bottom: 19px; left: 18px; }
-.destination-content strong, .destination-content small { display: block; }
-.destination-content strong { font-family: var(--display); font-size: 24px; letter-spacing: -.04em; }
-.destination-content small { max-width: 180px; margin-top: 4px; color: rgba(255,255,255,.78); font-size: 12px; }
-.destination-arrow { position: absolute; right: 16px; bottom: 18px; display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 15px; }
+.branch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.branch-card { position: relative; display: block; min-height: 176px; overflow: hidden; color: var(--white); background: #28435c; }
+.branch-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.72,.2,1); }
+.branch-card::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgba(10,29,46,.86) 0%, rgba(10,29,46,.06) 75%); content: ""; pointer-events: none; }
+.branch-card::after { position: absolute; z-index: 2; inset: 0; border: 1px solid rgba(255,255,255,.23); content: ""; pointer-events: none; }
+.branch-card:hover img { transform: scale(1.06); }
+.branch-tag { position: absolute; z-index: 3; top: 16px; left: 16px; color: rgba(255,255,255,.77); font-size: 12px; font-weight: 600; letter-spacing: .15em; }
+.branch-content { position: absolute; z-index: 3; bottom: 19px; left: 18px; }
+.branch-content strong, .branch-content small { display: block; }
+.branch-content strong { font-family: var(--display); font-size: 24px; letter-spacing: -.04em; }
+.branch-content small { max-width: 180px; margin-top: 4px; color: rgba(255,255,255,.78); font-size: 12px; }
+.branch-arrow { position: absolute; z-index: 3; right: 16px; bottom: 18px; display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 15px; }
 
 /* University band and process */
 .university-strip { overflow: hidden; padding: 91px 0; color: var(--white); background: #173a59; }
@@ -402,15 +403,6 @@ h1 em, h2 em { color: transparent; background-image: var(--type-highlight-gradie
 .category-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }
 .category-heading > span:last-child { color: #8492a0; font-size: 12px; }
 .course-category .course-grid { grid-template-columns: repeat(3, 1fr); }
-.destination-detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.destination-detail-card { display: grid; grid-template-columns: .8fr 1.2fr; min-height: 260px; background: #f5f8fc; }
-.destination-detail-image { position: relative; min-height: 260px; overflow: hidden; }
-.destination-detail-image img { width: 100%; height: 100%; position: absolute; object-fit: cover; }
-.destination-detail-image > span { position: absolute; top: 13px; left: 13px; display: grid; width: 31px; height: 31px; place-items: center; color: var(--navy); background: var(--gold); font-family: var(--display); font-size: 12px; font-weight: 700; }
-.destination-detail-copy { align-self: center; padding: 21px; }
-.destination-detail-copy h3 { margin: 12px 0 8px; font-size: 26px; letter-spacing: -.04em; }
-.destination-detail-copy p { color: var(--muted); font-size: 13px; }
-.destination-detail-copy .text-link { font-size: 12px; }
 .notice-box { display: flex; gap: 13px; margin-top: 35px; padding: 19px 21px; color: #5e6f80; background: #fff8e9; font-size: 13px; line-height: 1.7; }
 .notice-box i { flex: 0 0 auto; color: #b88a35; font-size: 19px; }
 .notice-box p { margin: 0; }

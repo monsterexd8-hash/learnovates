@@ -1,7 +1,7 @@
 /* Central, client-editable content. Confirm all draft facts before publishing. */
 window.LEARNOVATES_CONFIG = {
   brand: "Learnovates",
-  whatsappNumber: "", // International format, digits only; leave blank until confirmed.
+  whatsappNumber: "", // Country calling code and number, digits only; leave blank until confirmed.
   email: "",
   phone: "",
   social: {

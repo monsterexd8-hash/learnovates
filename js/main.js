@@ -266,8 +266,6 @@ function setupDirectoryContent(config) {
       universities.innerHTML = items.map(item => `<article class="university-card"><h3>${item.name || "Institution"}</h3><p>${item.location || ""}</p></article>`).join("");
     }
   }
-  const destinations = document.querySelector("[data-destinations]");
-  if (destinations) destinations.innerHTML = '<p class="empty-state">Study destination guidance is available through a counselling conversation. Ask us about current options for your course and profile.</p>';
 }
 
 function setupReveal() {

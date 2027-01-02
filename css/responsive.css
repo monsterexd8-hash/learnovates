@@ -24,7 +24,7 @@
   .hero-layout { gap: 34px; }
   .hero h1 { font-size: var(--font-size-h1); }
   .about-grid { gap: 66px; }
-  .abroad-layout, .faq-layout, .contact-layout { gap: 58px; }
+  .branches-layout, .faq-layout, .contact-layout { gap: 58px; }
   .footer-main { gap: 28px; }
 }
 
@@ -52,11 +52,10 @@
   .about-photo-inset { height: 180px; }
   .course-grid { grid-template-columns: repeat(2, 1fr); }
   .feature-card { padding: 23px 20px; }
-  .abroad-layout { grid-template-columns: 1fr; gap: 37px; }
-  .abroad-intro { position: static; max-width: 620px; }
-  .destination-grid { grid-template-columns: repeat(3, 1fr); }
-  .destination-tall { min-height: 205px; grid-row: auto; }
-  .destination-card { min-height: 205px; }
+  .branches-layout { grid-template-columns: 1fr; gap: 37px; }
+  .branches-intro { position: static; max-width: 620px; }
+  .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .branch-card { min-height: 205px; }
   .university-layout { grid-template-columns: 1fr .7fr; }
   .process-line { grid-template-columns: repeat(5, 1fr); gap: 11px; }
   .process-step h3 { font-size: 20px; }
@@ -69,7 +68,6 @@
   .footer-main { grid-template-columns: 1.2fr 1fr 1fr; }
   .footer-contact { grid-column: 2 / 4; }
   .course-category .course-grid { grid-template-columns: repeat(2, 1fr); }
-  .destination-detail-grid { grid-template-columns: 1fr; }
   .contact-page-layout { gap: 38px; }
 }
 
@@ -132,13 +130,13 @@
   .feature-number { top: 20px; right: 15px; }
   .section-heading-centered { margin-bottom: 31px; }
   .section-heading-centered h2 { font-size: var(--font-size-h2); }
-  .destination-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
-  .destination-card, .destination-tall { min-height: 172px; }
-  .destination-content { bottom: 14px; left: 12px; }
-  .destination-content strong { font-size: 20px; }
-  .destination-content small { max-width: 130px; font-size: 12px; }
-  .destination-tag { top: 11px; left: 12px; font-size: 12px; }
-  .destination-arrow { right: 11px; bottom: 12px; width: 25px; height: 25px; font-size: 13px; }
+  .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .branch-card { min-height: 172px; }
+  .branch-content { bottom: 14px; left: 12px; }
+  .branch-content strong { font-size: 20px; }
+  .branch-content small { max-width: 130px; font-size: 12px; }
+  .branch-tag { top: 11px; left: 12px; font-size: 12px; }
+  .branch-arrow { right: 11px; bottom: 12px; width: 25px; height: 25px; font-size: 13px; }
   .university-strip { padding: 67px 0 54px; }
   .university-layout { grid-template-columns: 1fr; gap: 13px; }
   .university-layout h2 { font-size: var(--font-size-h2); }
@@ -188,10 +186,6 @@
   .page-split > img { min-height: 260px; max-height: 350px; }
   .category-heading { align-items: start; gap: 12px; }
   .category-heading > span:last-child { padding-top: 3px; white-space: nowrap; }
-  .destination-detail-grid { gap: 14px; }
-  .destination-detail-card { grid-template-columns: 1fr; }
-  .destination-detail-image { min-height: 190px; }
-  .destination-detail-copy { padding: 21px; }
   .empty-universities { padding: 38px 20px; }
   .empty-universities h2 { font-size: var(--font-size-h2); }
   .contact-page-aside { padding: 28px 23px; }
@@ -218,3 +212,4 @@
   .course-dropdown li a { padding: 10px 8px; border: 0; color: #526273; font-family: var(--sans); font-size: 14px; letter-spacing: .02em; }
 }
 @media (prefers-reduced-motion: reduce) { .course-dropdown { transition: none; } }
+@media (max-width: 380px) { .branch-grid { grid-template-columns: 1fr; } }
