@@ -25,7 +25,7 @@ function setupSite() {
               : `<li class="learnovates-nav-item"><a class="learnovates-nav-link" href="${href}"${page === key ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul>
             <a class="button button-gold nav-cta learnovates-nav-cta" href="contact.html#enquiry"><span class="learnovates-nav-cta-label">Book free counselling</span><span class="learnovates-nav-cta-icon"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></a>
           </nav>
-          <button class="menu-toggle learnovates-nav-menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
+          <button class="menu-toggle learnovates-nav-menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
       </header>`;
   });
@@ -86,16 +86,39 @@ function setupSiteControls() {
     menu.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
     navigation?.classList.toggle("is-open", !isOpen);
     document.body.classList.toggle("menu-open", !isOpen);
+    if (isOpen) closeCourseMenu();
   });
-  navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
   const courseToggle = navigation?.querySelector(".nav-course-toggle");
   const courseItem = navigation?.querySelector(".nav-course-item");
+  const closeCourseMenu = () => {
+    courseToggle?.setAttribute("aria-expanded", "false");
+    courseToggle?.setAttribute("aria-label", "Show course menu");
+    courseItem?.classList.remove("is-open");
+  };
+  navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    closeMenu();
+    closeCourseMenu();
+  }));
   courseToggle?.addEventListener("click", () => {
     const expanded = courseToggle.getAttribute("aria-expanded") === "true";
     courseToggle.setAttribute("aria-expanded", String(!expanded));
     courseToggle.setAttribute("aria-label", expanded ? "Show course menu" : "Hide course menu");
     courseItem?.classList.toggle("is-open", !expanded);
   });
+
+  const mobileNavigation = window.matchMedia("(max-width: 860px)");
+  document.addEventListener("pointerdown", event => {
+    if (!mobileNavigation.matches || menu?.getAttribute("aria-expanded") !== "true") return;
+    if (navigation?.contains(event.target) || menu?.contains(event.target)) return;
+    closeMenu();
+    closeCourseMenu();
+  });
+  const handleNavigationBreakpoint = () => {
+    closeMenu();
+    closeCourseMenu();
+  };
+  if (mobileNavigation.addEventListener) mobileNavigation.addEventListener("change", handleNavigationBreakpoint);
+  else mobileNavigation.addListener?.(handleNavigationBreakpoint);
 
   const capsule = navigation?.querySelector(".learnovates-nav-capsule");
   const pill = capsule?.querySelector(".learnovates-nav-pill");
@@ -127,16 +150,20 @@ function setupSiteControls() {
   }));
   const positionNavPill = () => moveNavPill(itemForFocus(document.activeElement) || activeNavItem);
   requestAnimationFrame(positionNavPill);
-  window.addEventListener("resize", positionNavPill, { passive: true });
+  window.addEventListener("resize", () => {
+    positionNavPill();
+    if (window.innerWidth > 860) {
+      closeMenu();
+      closeCourseMenu();
+    }
+  }, { passive: true });
   document.fonts?.ready?.then(positionNavPill);
   document.fonts?.addEventListener?.("loadingdone", positionNavPill);
 
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       closeMenu();
-      courseToggle?.setAttribute("aria-expanded", "false");
-      courseToggle?.setAttribute("aria-label", "Show course menu");
-      courseItem?.classList.remove("is-open");
+      closeCourseMenu();
     }
   });
 
